@@ -83,6 +83,8 @@ class Admin::FeedbackController < Admin::BaseController
     return unless request.xhr?
 
     @feedback = Feedback.find(params[:id])
+    return unless @feedback.article.access_by? current_user
+
     new_state = @feedback.change_state!
 
     respond_to do |format|

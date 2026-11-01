@@ -8,6 +8,60 @@ RSpec.describe Admin::FeedbackController, type: :controller do
   let(:feedback_from_own_article) { create(:comment, article: article) }
   let(:feedback_from_not_own_article) { create(:spam_comment) }
 
+  # NOTE: New specs must use describe "#<action_name>" at the top level!
+
+  describe "#change_state" do
+    let(:article) { create(:article, user: user) }
+
+    before do
+      create(:blog)
+    end
+
+    context "when signed in as an admin user" do
+      let(:user) { create(:user, :as_admin) }
+
+      before do
+        sign_in user
+      end
+
+      it "allows changing state on feedback on their own article" do
+        expect do
+          post :change_state, xhr: true, params: { id: feedback_from_own_article.id }
+          feedback_from_own_article.reload
+        end.to change(feedback_from_own_article, :state).from("ham").to("spam")
+      end
+
+      it "allows changing state on feedback on another user's article" do
+        expect do
+          post :change_state, xhr: true, params: { id: feedback_from_not_own_article.id }
+          feedback_from_not_own_article.reload
+        end.to change(feedback_from_not_own_article, :state).from("spam").to("ham")
+      end
+    end
+
+    context "when signed in as a publisher" do
+      let(:user) { create(:user, :as_publisher) }
+
+      before do
+        sign_in user
+      end
+
+      it "allows changing state on feedback on their own article" do
+        expect do
+          post :change_state, xhr: true, params: { id: feedback_from_own_article.id }
+          feedback_from_own_article.reload
+        end.to change(feedback_from_own_article, :state).from("ham").to("spam")
+      end
+
+      it "does not allow changing state on feedback on another user's article" do
+        expect do
+          post :change_state, xhr: true, params: { id: feedback_from_not_own_article.id }
+          feedback_from_not_own_article.reload
+        end.not_to change(feedback_from_not_own_article, :state)
+      end
+    end
+  end
+
   shared_examples_for "destroy feedback with feedback from own article" do
     it "destroys feedback" do
       id = feedback_from_own_article.id
