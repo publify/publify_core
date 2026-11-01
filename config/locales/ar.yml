@@ -181,21 +181,6 @@ ar:
           two: تم كتابة مقالين بواسطتك
           zero: لم يتم كتابة أي مقال لك
     feedback:
-      article:
-        action_or_other_html: "%{first_action} أو %{second_action}"
-        actions: أجراءات
-        add_a_comment: إضافة تعليق
-        author: كاتب
-        cancel: إلغاء
-        comments_for_html: التعليقات %{title}
-        content: محتوى
-        created_at: أنشئت في
-        email: بريد إلكتروني
-        no_feedback: لا توجد ردود فعل بعد. هل تريد إنشاء أخرى?
-        save: حفظ
-        status: حالة
-        url: رابط
-        your_comment: تعليقك
       bulkops:
         error: لم تنفذ
         success_classification: التصنيف المؤكد لـ %{count} item(s)
@@ -237,19 +222,27 @@ ar:
         url: رابط
         your_comment: تعليقك
       index:
+        action_or_other_html: "%{first_action} أو %{second_action}"
         actions: أجراءات
+        add_a_comment: إضافة تعليق
         all: الكل
         author: كاتب
+        cancel: إلغاء
+        comments_for_html: التعليقات %{title}
         content: محتوى
         created_at: أنشئت في
+        email: بريد إلكتروني
         feedback: ردود الفعل
         ham: Ham
-        no_feedback: لا توجد ردود فعل بعد. هل تريد إنشئ واحد?
+        no_feedback: لا توجد ردود فعل بعد. هل تريد إنشاء أخرى?
         presumed_ham: يعتبر هام
         presumed_spam: تعتبر رسالة غير مرغوبة
+        save: حفظ
         spam: رسالة غير مرغوبة
         status: حالة
         unapproved_comments: التعليقات غير المعتمدة
+        url: رابط
+        your_comment: تعليقك
       state:
         ham: هام
         just_marked_as_ham: تم تمييزها للتو على أنها هام

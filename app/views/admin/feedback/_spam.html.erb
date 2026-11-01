@@ -23,7 +23,7 @@
 </td>
 <td>
   <p>
-  <%= link_to comment.article.title, controller: 'feedback', action: 'article', id: comment.article_id %>
+  <%= link_to comment.article.title, admin_article_feedback_index_path(comment.article_id) %>
   </p>
   <p>
   </p>

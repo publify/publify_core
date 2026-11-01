@@ -34,7 +34,7 @@ module Admin::FeedbackHelper
 
   def button_to_conversation(item)
     link_to(t("generic.conversation"),
-            { controller: "admin/feedback", action: "article", id: item.article_id },
+            admin_article_feedback_index_path(item.article_id),
             { class: "btn btn-default btn-sm" })
   end
 

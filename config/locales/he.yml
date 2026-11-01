@@ -153,21 +153,6 @@ he:
           other: "%{count} articles writen by you"
           zero: no article writen by you
     feedback:
-      article:
-        action_or_other_html: "%{first_action} או %{second_action}"
-        actions: Actions
-        add_a_comment: Add a comment
-        author: כותב
-        cancel: בטל
-        comments_for_html: תגובות עבור %{title}
-        content: תוכן
-        created_at: Created at
-        email: דואל
-        no_feedback: There is no feedback yet. Why don't you create some?
-        save: שמור
-        status: מצב
-        url: כתובת
-        your_comment: Your comment
       bulkops:
         error: לא מיושם
         success_classification: אומת הסיווג של %{count} פריטים.
@@ -202,19 +187,27 @@ he:
         url: Url
         your_comment: Your comment
       index:
+        action_or_other_html: "%{first_action} או %{second_action}"
         actions: Actions
+        add_a_comment: Add a comment
         all: All
         author: כותב
+        cancel: בטל
+        comments_for_html: תגובות עבור %{title}
         content: תוכן
         created_at: Created at
+        email: דואל
         feedback: משוב
         ham: לא-ספאם
         no_feedback: There is no feedback yet. Why don't you create some?
         presumed_ham: Presumed ham
         presumed_spam: Presumed spam
+        save: שמור
         spam: ספאם
         status: מצב
         unapproved_comments: תגובות לא מאושרות
+        url: כתובת
+        your_comment: Your comment
       state:
         ham: Ham
         just_marked_as_ham: סומן כלא-ספאם

@@ -150,21 +150,6 @@ zh-CN:
           other: "%{count} articles writen by you"
           zero: no article writen by you
     feedback:
-      article:
-        action_or_other_html: "%{first_action} 或 %{second_action}"
-        actions: Actions
-        add_a_comment: Add a comment
-        author: 作者
-        cancel: 取消
-        comments_for_html: 做出评论 %{title}
-        content: Content
-        created_at: Created at
-        email: Email
-        no_feedback: 这儿并不存在Feedback。让我们开始创建它。
-        save: 保存
-        status: 状态
-        url: Url
-        your_comment: Your comment
       bulkops:
         error: 未实现
         success_classification: Confirmed classification of %{count} item(s)
@@ -199,19 +184,27 @@ zh-CN:
         url: Url
         your_comment: Your comment
       index:
+        action_or_other_html: "%{first_action} 或 %{second_action}"
         actions: Actions
+        add_a_comment: Add a comment
         all: All
         author: 作者
+        cancel: 取消
+        comments_for_html: 做出评论 %{title}
         content: Content
         created_at: Created at
+        email: Email
         feedback: 回应
         ham: Ham
         no_feedback: 这儿并不存在Feedback。让我们开始创建它。
         presumed_ham: Presumed ham
         presumed_spam: Presumed spam
+        save: 保存
         spam: Spam
         status: 状态
         unapproved_comments: Unapproved comments
+        url: Url
+        your_comment: Your comment
       state:
         ham: Ham
         just_marked_as_ham: Just Marked As Ham
