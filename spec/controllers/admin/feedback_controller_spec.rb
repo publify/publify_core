@@ -356,117 +356,260 @@ RSpec.describe Admin::FeedbackController, type: :controller do
         expect(feedback_from_not_own_article.body).not_to eq("updated comment")
       end
     end
+  end
 
-    describe "#bulkops action" do
-      it "redirects to index" do
-        post :bulkops, params: { bulkop_top: "destroy all spam" }
-        expect(@response).to redirect_to(action: "index")
+  describe "#bulkops" do
+    let(:article) { create(:article, user: user) }
+
+    before do
+      create(:blog)
+    end
+
+    context "when signed in as an admin" do
+      let(:user) { create(:user, :as_admin) }
+
+      before do
+        sign_in user
       end
 
-      it "redirects to article when id is given" do
-        post :bulkops, params: { article_id: article.id, bulkop_top: "destroy all spam" }
-        expect(@response).to redirect_to article_admin_feedback_url(article)
+      context "when destroying all spam" do
+        it "delete all confirmed spam and redirects to the index" do
+          create(:comment, state: :presumed_spam)
+          create(:comment, state: :spam)
+          create(:comment, state: :presumed_ham)
+          create(:comment, state: :ham)
+          post :bulkops, params: { bulkop_top: "Delete all spam" }
+          aggregate_failures do
+            expect(Feedback.count).to eq(3)
+            expect(@response).to redirect_to(action: "index")
+          end
+        end
+
+        it "deletes all confirmed spam when given an article id" do
+          create(:comment, state: :spam)
+          create(:comment, state: :spam, article: article)
+
+          post :bulkops, params: { bulkop_top: "Delete all spam", article_id: article.id }
+          expect(Feedback.count).to eq(0)
+        end
+
+        it "redirects to the article when given an article id" do
+          create(:comment, state: :spam)
+          post :bulkops, params: { bulkop_top: "Delete all spam", article_id: article.id }
+          expect(@response).to redirect_to article_admin_feedback_url(article)
+        end
       end
 
-      it "delete all spam" do
-        Feedback.delete_all
-        create(:comment, state: :spam)
-        post :bulkops, params: { bulkop_top: "Delete all spam" }
-        expect(Feedback.count).to eq(0)
+      context "when marking items as spam" do
+        it "mark presumed spam comments as spam" do
+          comment = create(:comment, state: :presumed_spam)
+          post :bulkops, params: { bulkop_top: "Mark Checked Items as Spam",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_spam
+        end
+
+        it "mark confirmed spam comments as spam" do
+          comment = create(:comment, state: :spam)
+          post :bulkops, params: { bulkop_top: "Mark Checked Items as Spam",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_spam
+        end
+
+        it "mark presumed ham comments as spam" do
+          comment = create(:comment, state: :presumed_ham)
+          post :bulkops, params: { bulkop_top: "Mark Checked Items as Spam",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_spam
+        end
+
+        it "mark ham comments as spam" do
+          comment = create(:comment, state: :ham)
+          post :bulkops, params: { bulkop_top: "Mark Checked Items as Spam",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_spam
+        end
       end
 
-      it "delete all spam and only confirmed spam" do
-        Feedback.delete_all
-        create(:comment, state: :presumed_spam)
-        create(:comment, state: :spam)
-        create(:comment, state: :presumed_ham)
-        create(:comment, state: :ham)
-        post :bulkops, params: { bulkop_top: "Delete all spam" }
-        expect(Feedback.count).to eq(3)
+      context "when marking items as ham" do
+        it "mark presumed spam comments as ham" do
+          comment = create(:comment, state: :presumed_spam)
+          post :bulkops, params: { bulkop_top: "Mark Checked Items as Ham",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_ham
+        end
+
+        it "mark confirmed spam comments as ham" do
+          comment = create(:comment, state: :spam)
+          post :bulkops, params: { bulkop_top: "Mark Checked Items as Ham",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_ham
+        end
+
+        it "mark presumed ham comments as ham" do
+          comment = create(:comment, state: :presumed_ham)
+          post :bulkops, params: { bulkop_top: "Mark Checked Items as Ham",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_ham
+        end
+
+        it "mark ham comments as ham" do
+          comment = create(:comment, state: :ham)
+          post :bulkops, params: { bulkop_top: "Mark Checked Items as Ham",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_ham
+        end
       end
 
-      it "mark presumed spam comments as spam" do
-        comment = create(:comment, state: :presumed_spam)
-        post :bulkops, params: { bulkop_top: "Mark Checked Items as Spam",
-                                 feedback_check: { comment.id.to_s => "on" } }
-        expect(Feedback.find(comment.id)).to be_spam
+      context "when confirming classification" do
+        it "confirms presumed spam comments as spam" do
+          comment = create(:comment, state: :presumed_spam)
+          post :bulkops, params: { bulkop_top: "Confirm Classification of Checked Items",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_spam
+        end
+
+        it "confirms confirmed spam comments as spam" do
+          comment = create(:comment, state: :spam)
+          post :bulkops, params: { bulkop_top: "Confirm Classification of Checked Items",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_spam
+        end
+
+        it "confirms presumed ham comments as ham" do
+          comment = create(:comment, state: :presumed_ham)
+          post :bulkops, params: { bulkop_top: "Confirm Classification of Checked Items",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_ham
+        end
+
+        it "confirms ham comments as ham" do
+          comment = create(:comment, state: :ham)
+          post :bulkops, params: { bulkop_top: "Confirm Classification of Checked Items",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_ham
+        end
+      end
+    end
+
+    context "when signed in as a publisher" do
+      let(:user) { create(:user, :as_publisher) }
+
+      before do
+        sign_in user
       end
 
-      it "mark confirmed spam comments as spam" do
-        comment = create(:comment, state: :spam)
-        post :bulkops, params: { bulkop_top: "Mark Checked Items as Spam",
-                                 feedback_check: { comment.id.to_s => "on" } }
-        expect(Feedback.find(comment.id)).to be_spam
+      context "when attempting to destroy all spam" do
+        it "does nothing and redirects to index" do
+          create(:comment, state: :spam)
+          create(:comment, state: :spam, article: article)
+
+          post :bulkops, params: { bulkop_top: "Delete all spam" }
+          aggregate_failures do
+            expect(Feedback.count).to eq(2)
+            expect(@response).to redirect_to(action: "index")
+          end
+        end
+
+        it "does nothing and redirects to article when id is given" do
+          create(:comment, state: :spam)
+          create(:comment, state: :spam, article: article)
+
+          post :bulkops, params: { bulkop_top: "Delete all spam", article_id: article.id }
+          aggregate_failures do
+            expect(Feedback.count).to eq(2)
+            expect(@response).to redirect_to article_admin_feedback_url(article)
+          end
+        end
       end
 
-      it "mark presumed ham comments as spam" do
-        comment = create(:comment, state: :presumed_ham)
-        post :bulkops, params: { bulkop_top: "Mark Checked Items as Spam",
-                                 feedback_check: { comment.id.to_s => "on" } }
-        expect(Feedback.find(comment.id)).to be_spam
+      context "when marking items as spam" do
+        it "mark presumed spam comments as spam" do
+          comment = create(:comment, state: :presumed_spam)
+          post :bulkops, params: { bulkop_top: "Mark Checked Items as Spam",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_spam
+        end
+
+        it "mark confirmed spam comments as spam" do
+          comment = create(:comment, state: :spam)
+          post :bulkops, params: { bulkop_top: "Mark Checked Items as Spam",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_spam
+        end
+
+        it "mark presumed ham comments as spam" do
+          comment = create(:comment, state: :presumed_ham)
+          post :bulkops, params: { bulkop_top: "Mark Checked Items as Spam",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_spam
+        end
+
+        it "mark ham comments as spam" do
+          comment = create(:comment, state: :ham)
+          post :bulkops, params: { bulkop_top: "Mark Checked Items as Spam",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_spam
+        end
       end
 
-      it "mark ham comments as spam" do
-        comment = create(:comment, state: :ham)
-        post :bulkops, params: { bulkop_top: "Mark Checked Items as Spam",
-                                 feedback_check: { comment.id.to_s => "on" } }
-        expect(Feedback.find(comment.id)).to be_spam
+      context "when marking items as ham" do
+        it "mark presumed spam comments as ham" do
+          comment = create(:comment, state: :presumed_spam)
+          post :bulkops, params: { bulkop_top: "Mark Checked Items as Ham",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_ham
+        end
+
+        it "mark confirmed spam comments as ham" do
+          comment = create(:comment, state: :spam)
+          post :bulkops, params: { bulkop_top: "Mark Checked Items as Ham",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_ham
+        end
+
+        it "mark presumed ham comments as ham" do
+          comment = create(:comment, state: :presumed_ham)
+          post :bulkops, params: { bulkop_top: "Mark Checked Items as Ham",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_ham
+        end
+
+        it "mark ham comments as ham" do
+          comment = create(:comment, state: :ham)
+          post :bulkops, params: { bulkop_top: "Mark Checked Items as Ham",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_ham
+        end
       end
 
-      it "mark presumed spam comments as ham" do
-        comment = create(:comment, state: :presumed_spam)
-        post :bulkops, params: { bulkop_top: "Mark Checked Items as Ham",
-                                 feedback_check: { comment.id.to_s => "on" } }
-        expect(Feedback.find(comment.id)).to be_ham
-      end
+      context "when confirming classification" do
+        it "confirms presumed spam comments as spam" do
+          comment = create(:comment, state: :presumed_spam)
+          post :bulkops, params: { bulkop_top: "Confirm Classification of Checked Items",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_spam
+        end
 
-      it "mark confirmed spam comments as ham" do
-        comment = create(:comment, state: :spam)
-        post :bulkops, params: { bulkop_top: "Mark Checked Items as Ham",
-                                 feedback_check: { comment.id.to_s => "on" } }
-        expect(Feedback.find(comment.id)).to be_ham
-      end
+        it "confirms confirmed spam comments as spam" do
+          comment = create(:comment, state: :spam)
+          post :bulkops, params: { bulkop_top: "Confirm Classification of Checked Items",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_spam
+        end
 
-      it "mark presumed ham comments as ham" do
-        comment = create(:comment, state: :presumed_ham)
-        post :bulkops, params: { bulkop_top: "Mark Checked Items as Ham",
-                                 feedback_check: { comment.id.to_s => "on" } }
-        expect(Feedback.find(comment.id)).to be_ham
-      end
+        it "confirms presumed ham comments as ham" do
+          comment = create(:comment, state: :presumed_ham)
+          post :bulkops, params: { bulkop_top: "Confirm Classification of Checked Items",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_ham
+        end
 
-      it "mark ham comments as ham" do
-        comment = create(:comment, state: :ham)
-        post :bulkops, params: { bulkop_top: "Mark Checked Items as Ham",
-                                 feedback_check: { comment.id.to_s => "on" } }
-        expect(Feedback.find(comment.id)).to be_ham
-      end
-
-      it "confirms presumed spam comments as spam" do
-        comment = create(:comment, state: :presumed_spam)
-        post :bulkops, params: { bulkop_top: "Confirm Classification of Checked Items",
-                                 feedback_check: { comment.id.to_s => "on" } }
-        expect(Feedback.find(comment.id)).to be_spam
-      end
-
-      it "confirms confirmed spam comments as spam" do
-        comment = create(:comment, state: :spam)
-        post :bulkops, params: { bulkop_top: "Confirm Classification of Checked Items",
-                                 feedback_check: { comment.id.to_s => "on" } }
-        expect(Feedback.find(comment.id)).to be_spam
-      end
-
-      it "confirms presumed ham comments as ham" do
-        comment = create(:comment, state: :presumed_ham)
-        post :bulkops, params: { bulkop_top: "Confirm Classification of Checked Items",
-                                 feedback_check: { comment.id.to_s => "on" } }
-        expect(Feedback.find(comment.id)).to be_ham
-      end
-
-      it "confirms ham comments as ham" do
-        comment = create(:comment, state: :ham)
-        post :bulkops, params: { bulkop_top: "Confirm Classification of Checked Items",
-                                 feedback_check: { comment.id.to_s => "on" } }
-        expect(Feedback.find(comment.id)).to be_ham
+        it "confirms ham comments as ham" do
+          comment = create(:comment, state: :ham)
+          post :bulkops, params: { bulkop_top: "Confirm Classification of Checked Items",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect(comment.reload).to be_ham
+        end
       end
     end
   end
