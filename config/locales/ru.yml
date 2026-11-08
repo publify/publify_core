@@ -114,7 +114,7 @@ ru:
         approved_count:
           few: "%{count} approved"
           many: "%{count} approved"
-          one: 1 approved
+          one: "%{count} approved"
           other: "%{count} approved"
           zero: no approved
         articles_and_comments_count_since: "%{articles_count} постов и %{comments_count}
@@ -122,53 +122,53 @@ ru:
         articles_count:
           few: 'постов: %{count}'
           many: 'постов: %{count}'
-          one: 1 пост
+          one: "%{count} пост"
           other: 'постов: %{count}'
           zero: нет постов
         comments_count:
           few: 'комментариев: %{count}'
           many: 'комментариев: %{count}'
-          one: 1 комментарий
+          one: "%{count} комментарий"
           other: 'комментариев: %{count}'
           zero: нет комментариев
         content: Content
         drafts_count:
           few: 'черновиков: %{count}'
           many: 'черновиков: %{count}'
-          one: 1 черновик
+          one: "%{count} черновик"
           other: 'черновиков: %{count}'
           zero: нет черновиков
         feedback: Комментарии
         notes_count:
           few: 'заметок: %{count}'
           many: 'заметок: %{count}'
-          one: 1 заметка
+          one: "%{count} заметка"
           other: 'заметок: %{count}'
           zero: нет заметок
         pages_count:
           few: 'страниц: %{count}'
           many: 'страниц: %{count}'
-          one: 1 страница
+          one: "%{count} страница"
           other: 'страниц: %{count}'
           zero: нет страниц
         running_publify: Работает Publify %{version}
         spam_count:
           few: "%{count} spam"
           many: "%{count} spam"
-          one: 1 spam
+          one: "%{count} spam"
           other: "%{count} spam"
           zero: no spam
         today: Сегодня
         unconfirmed_count:
           few: "%{count} unconfirmed"
           many: "%{count} unconfirmed"
-          one: 1 unconfirmed
+          one: "%{count} unconfirmed"
           other: "%{count} unconfirmed"
           zero: no unconfirmed
         your_articles_count:
           few: 'постов написанных вами: %{count}'
           many: 'постов написанных вами: %{count}'
-          one: 1 пост написан вами
+          one: "%{count} пост написан вами"
           other: 'постов написанных вами: %{count}'
           zero: нет постов написанных вами
     feedback:
@@ -195,13 +195,13 @@ ru:
         success_mark_as_ham:
           few: Marked %{count} items as Ham
           many: Marked %{count} items as Ham
-          one: Marked 1 item as Ham
+          one: Marked %{count} item as Ham
           other: Marked %{count} items as Ham
           zero: No item selected to mark as Ham
         success_mark_as_spam:
           few: Marked %{count} items as Spam
           many: Marked %{count} items as Spam
-          one: Marked 1 item as Spam
+          one: Marked %{count} item as Spam
           other: Marked %{count} items as Spam
           zero: No item selected to mark as Spam
       button:
@@ -258,7 +258,7 @@ ru:
         migration_pending:
           few: There are %{count} migrations pending.
           many: There are %{count} migrations pending.
-          one: There is one migration pending.
+          one: There is %{count} migration pending.
           other: There are %{count} migrations pending.
         migrations: Migrations
         needed_migrations: Needed migrations
@@ -712,14 +712,14 @@ ru:
       comments:
         few: 'Комментариев: %{count}'
         many: 'Комментариев: %{count}'
-        one: 1 комментарий
+        one: "%{count} комментарий"
         other: 'Комментариев: %{count}'
         zero: Нет комментариев
       tags: Tags
       trackbacks:
         few: "%{count} trackbacks"
         many: "%{count} trackbacks"
-        one: 1 trackback
+        one: "%{count} trackback"
         other: "%{count} trackbacks"
         zero: no trackbacks
     comment_errors:
