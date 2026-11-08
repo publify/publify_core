@@ -113,53 +113,53 @@ lt:
       welcome:
         approved_count:
           few: "%{count} approved"
-          one: 1 approved
+          one: "%{count} approved"
           other: "%{count} approved"
           zero: no approved
         articles_and_comments_count_since: "%{articles_count} articles and %{comments_count}
           comments were posted since your last connexion"
         articles_count:
           few: "%{count} articles"
-          one: 1 article
+          one: "%{count} article"
           other: "%{count} articles"
           zero: no article
         comments_count:
           few: "%{count} comments"
-          one: 1 comment
+          one: "%{count} comment"
           other: "%{count} comments"
           zero: nėra komentarų
         content: Content
         drafts_count:
           few: "%{count} drafts"
-          one: 1 draft
+          one: "%{count} draft"
           other: "%{count} drafts"
           zero: no draft
         feedback: Atsiliepimas
         notes_count:
           few: "%{count} notes"
-          one: 1 note
+          one: "%{count} note"
           other: "%{count} notes"
           zero: no note
         pages_count:
           few: "%{count} pages"
-          one: 1 page
+          one: "%{count} page"
           other: "%{count} pages"
           zero: no page
         running_publify: You're running Publify %{version}
         spam_count:
           few: "%{count} spam"
-          one: 1 spam
+          one: "%{count} spam"
           other: "%{count} spam"
           zero: no spam
         today: Today
         unconfirmed_count:
           few: "%{count} unconfirmed"
-          one: 1 unconfirmed
+          one: "%{count} unconfirmed"
           other: "%{count} unconfirmed"
           zero: no unconfirmed
         your_articles_count:
           few: "%{count} articles writen by you"
-          one: 1 article writen by you
+          one: "%{count} article writen by you"
           other: "%{count} articles writen by you"
           zero: no article writen by you
     feedback:
@@ -185,12 +185,12 @@ lt:
         success_deleted_spam: All spam have been deleted
         success_mark_as_ham:
           few: Marked %{count} items as Ham
-          one: Marked 1 item as Ham
+          one: Marked %{count} item as Ham
           other: Marked %{count} items as Ham
           zero: No item selected to mark as Ham
         success_mark_as_spam:
           few: Marked %{count} items as Spam
-          one: Marked 1 item as Spam
+          one: Marked %{count} item as Spam
           other: Marked %{count} items as Spam
           zero: No item selected to mark as Spam
       button:
@@ -246,7 +246,7 @@ lt:
         may_take_a_moment: dauert einen Moment
         migration_pending:
           few: There are %{count} migrations pending.
-          one: There is one migration pending.
+          one: There is %{count} migration pending.
           other: There are %{count} migrations pending.
         migrations: Migrations
         needed_migrations: Migrationen sind notwendig
@@ -700,13 +700,13 @@ lt:
     article_links:
       comments:
         few: "%{count} Komentarai"
-        one: 1 Komentaras
+        one: "%{count} Komentaras"
         other: "%{count} Komentarai"
         zero: no comments
       tags: Tags
       trackbacks:
         few: "%{count} trackbacks"
-        one: 1 trackback
+        one: "%{count} trackback"
         other: "%{count} trackbacks"
         zero: no trackbacks
     comment_errors:
