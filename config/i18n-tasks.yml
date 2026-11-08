@@ -3,7 +3,7 @@
 # The "main" locale.
 base_locale: en
 
-<% rails_i18n_path = %x[bundle info --path rails-i18n].chomp %>
+# <% rails_i18n_path = %x[bundle info --path rails-i18n].chomp %>
 
 # Read and write translations.
 data:
@@ -26,10 +26,12 @@ data:
 
 # Find translate calls
 search:
+  # When checking for unused keys, allow match against dynamically generated keys
+  strict: false
   ## Paths or `File.find` patterns to search in:
   paths:
-   - app/
-   - lib/
+    - app/
+    - lib/
 
   ## Root directories for relative keys resolution.
   relative_roots:
