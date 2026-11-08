@@ -240,6 +240,7 @@ fr:
         migration_pending:
           one: Il y a une migration en attente.
           other: Il y a %{count} migrations en attente.
+          zero: Il n'y a pas de migrations en attente.
         migrations: Migrations
         needed_migrations: Mise à jour nécessaire
         update_database_now: Mettez votre base à jour
