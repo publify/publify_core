@@ -1,5 +1,11 @@
+<% article_column = !article.present? %>
+<% article ||= comment.article %>
 <td>
-  <input class="feedback_check" type="checkbox" name="feedback_check[<%= comment.id %>]">
+  <% if article.access_by? current_user %>
+    <input class="feedback_check" type="checkbox" name="feedback_check[<%= comment.id %>]">
+  <% else %>
+    &nbsp;
+  <% end %>
 </td>
 <td>
   <%= avatar_tag(email: comment.email, url: comment.url, size: 36, class: 'img-circle') %>
@@ -22,14 +28,14 @@
     <%= t("admin.feedback.state.#{comment.state}") %>
   </span>
 </td>
+<% if article_column %>
+  <td>
+    <%= link_to article.title, admin_article_feedback_index_path(article.id) %>
+  </td>
+<% end %>
 <td>
-  <p>
-  <%= link_to comment.article.title, admin_article_feedback_index_path(comment.article_id) %>
-  </p>
-  <p>
-  </p>
   <%= comment.html(:all) %>
 </td>
 <td>
-  <%= show_feedback_actions comment %>
+  <%= show_feedback_actions comment if article.access_by? current_user %>
 </td>

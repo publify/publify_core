@@ -15,8 +15,7 @@ module Admin::FeedbackHelper
     safe_join [
       change_status(item, context),
       button_to_edit_comment(item),
-      button_to_delete_comment(item),
-      button_to_conversation(item)
+      button_to_delete_comment(item)
     ], " "
   end
 

@@ -399,6 +399,15 @@ RSpec.describe Admin::FeedbackController, type: :controller do
         end
       end
 
+      context "when destroying selected items" do
+        it "mark presumed spam comments as spam" do
+          comment = create(:comment, state: :presumed_spam)
+          post :bulkops, params: { bulkop_top: "Delete Checked Items",
+                                   feedback_check: { comment.id.to_s => "on" } }
+          expect { comment.reload }.to raise_error ActiveRecord::RecordNotFound
+        end
+      end
+
       context "when marking items as spam" do
         it "mark presumed spam comments as spam" do
           comment = create(:comment, state: :presumed_spam)
@@ -521,93 +530,167 @@ RSpec.describe Admin::FeedbackController, type: :controller do
         end
       end
 
-      context "when marking items as spam" do
+      context "when destroying selected items" do
         it "mark presumed spam comments as spam" do
           comment = create(:comment, state: :presumed_spam)
+          owned_comment = create(:comment, state: :presumed_spam, article: article)
+          post :bulkops, params: { bulkop_top: "Delete Checked Items",
+                                   feedback_check: { comment.id.to_s => "on",
+                                                     owned_comment.id => "on" } }
+          aggregate_failures do
+            expect { comment.reload }.not_to raise_error
+            expect { owned_comment.reload }.to raise_error ActiveRecord::RecordNotFound
+          end
+        end
+      end
+
+      context "when marking items as spam" do
+        it "mark presumed spam comments on own article as spam" do
+          comment = create(:comment, state: :presumed_spam)
+          owned_comment = create(:comment, state: :presumed_spam, article: article)
           post :bulkops, params: { bulkop_top: "Mark Checked Items as Spam",
-                                   feedback_check: { comment.id.to_s => "on" } }
-          expect(comment.reload).to be_spam
+                                   feedback_check: { comment.id.to_s => "on",
+                                                     owned_comment.id => "on" } }
+          aggregate_failures do
+            expect(comment.reload).to be_presumed_spam
+            expect(owned_comment.reload).to be_spam
+          end
         end
 
-        it "mark confirmed spam comments as spam" do
+        it "mark confirmed spam comments on own article as spam" do
           comment = create(:comment, state: :spam)
+          owned_comment = create(:comment, state: :spam, article: article)
           post :bulkops, params: { bulkop_top: "Mark Checked Items as Spam",
-                                   feedback_check: { comment.id.to_s => "on" } }
-          expect(comment.reload).to be_spam
+                                   feedback_check: { comment.id.to_s => "on",
+                                                     owned_comment.id => "on" } }
+          aggregate_failures do
+            expect(comment.reload).to be_spam
+            expect(owned_comment.reload).to be_spam
+          end
         end
 
-        it "mark presumed ham comments as spam" do
+        it "mark presumed ham comments on own article as spam" do
           comment = create(:comment, state: :presumed_ham)
+          owned_comment = create(:comment, state: :presumed_ham, article: article)
           post :bulkops, params: { bulkop_top: "Mark Checked Items as Spam",
-                                   feedback_check: { comment.id.to_s => "on" } }
-          expect(comment.reload).to be_spam
+                                   feedback_check: { comment.id.to_s => "on",
+                                                     owned_comment.id => "on" } }
+          aggregate_failures do
+            expect(comment.reload).to be_presumed_ham
+            expect(owned_comment.reload).to be_spam
+          end
         end
 
-        it "mark ham comments as spam" do
+        it "mark ham comments on own article as spam" do
           comment = create(:comment, state: :ham)
+          owned_comment = create(:comment, state: :ham, article: article)
           post :bulkops, params: { bulkop_top: "Mark Checked Items as Spam",
-                                   feedback_check: { comment.id.to_s => "on" } }
-          expect(comment.reload).to be_spam
+                                   feedback_check: { comment.id.to_s => "on",
+                                                     owned_comment.id => "on" } }
+          aggregate_failures do
+            expect(comment.reload).to be_ham
+            expect(owned_comment.reload).to be_spam
+          end
         end
       end
 
       context "when marking items as ham" do
-        it "mark presumed spam comments as ham" do
+        it "mark presumed spam comments on own article as ham" do
           comment = create(:comment, state: :presumed_spam)
+          owned_comment = create(:comment, state: :presumed_spam, article: article)
           post :bulkops, params: { bulkop_top: "Mark Checked Items as Ham",
-                                   feedback_check: { comment.id.to_s => "on" } }
-          expect(comment.reload).to be_ham
+                                   feedback_check: { comment.id.to_s => "on",
+                                                     owned_comment.id => "on" } }
+          aggregate_failures do
+            expect(comment.reload).to be_presumed_spam
+            expect(owned_comment.reload).to be_ham
+          end
         end
 
-        it "mark confirmed spam comments as ham" do
+        it "mark confirmed spam comments on own article as ham" do
           comment = create(:comment, state: :spam)
+          owned_comment = create(:comment, state: :spam, article: article)
           post :bulkops, params: { bulkop_top: "Mark Checked Items as Ham",
-                                   feedback_check: { comment.id.to_s => "on" } }
-          expect(comment.reload).to be_ham
+                                   feedback_check: { comment.id.to_s => "on",
+                                                     owned_comment.id => "on" } }
+          aggregate_failures do
+            expect(comment.reload).to be_spam
+            expect(owned_comment.reload).to be_ham
+          end
         end
 
-        it "mark presumed ham comments as ham" do
+        it "mark presumed ham comments on own article as ham" do
           comment = create(:comment, state: :presumed_ham)
+          owned_comment = create(:comment, state: :presumed_ham, article: article)
           post :bulkops, params: { bulkop_top: "Mark Checked Items as Ham",
-                                   feedback_check: { comment.id.to_s => "on" } }
-          expect(comment.reload).to be_ham
+                                   feedback_check: { comment.id.to_s => "on",
+                                                     owned_comment.id => "on" } }
+          aggregate_failures do
+            expect(comment.reload).to be_presumed_ham
+            expect(owned_comment.reload).to be_ham
+          end
         end
 
-        it "mark ham comments as ham" do
+        it "mark ham comments on own article as ham" do
           comment = create(:comment, state: :ham)
+          owned_comment = create(:comment, state: :ham, article: article)
           post :bulkops, params: { bulkop_top: "Mark Checked Items as Ham",
-                                   feedback_check: { comment.id.to_s => "on" } }
-          expect(comment.reload).to be_ham
+                                   feedback_check: { comment.id.to_s => "on",
+                                                     owned_comment.id => "on" } }
+          aggregate_failures do
+            expect(comment.reload).to be_ham
+            expect(owned_comment.reload).to be_ham
+          end
         end
       end
 
       context "when confirming classification" do
-        it "confirms presumed spam comments as spam" do
+        it "confirms presumed spam comments on own article as spam" do
           comment = create(:comment, state: :presumed_spam)
+          owned_comment = create(:comment, state: :presumed_spam, article: article)
           post :bulkops, params: { bulkop_top: "Confirm Classification of Checked Items",
-                                   feedback_check: { comment.id.to_s => "on" } }
-          expect(comment.reload).to be_spam
+                                   feedback_check: { comment.id.to_s => "on",
+                                                     owned_comment.id => "on" } }
+          aggregate_failures do
+            expect(comment.reload).to be_presumed_spam
+            expect(owned_comment.reload).to be_spam
+          end
         end
 
-        it "confirms confirmed spam comments as spam" do
+        it "confirms confirmed spam comments on own article as spam" do
           comment = create(:comment, state: :spam)
+          owned_comment = create(:comment, state: :spam, article: article)
           post :bulkops, params: { bulkop_top: "Confirm Classification of Checked Items",
-                                   feedback_check: { comment.id.to_s => "on" } }
-          expect(comment.reload).to be_spam
+                                   feedback_check: { comment.id.to_s => "on",
+                                                     owned_comment.id => "on" } }
+          aggregate_failures do
+            expect(comment.reload).to be_spam
+            expect(owned_comment.reload).to be_spam
+          end
         end
 
-        it "confirms presumed ham comments as ham" do
+        it "confirms presumed ham comments on own article as ham" do
           comment = create(:comment, state: :presumed_ham)
+          owned_comment = create(:comment, state: :presumed_ham, article: article)
           post :bulkops, params: { bulkop_top: "Confirm Classification of Checked Items",
-                                   feedback_check: { comment.id.to_s => "on" } }
-          expect(comment.reload).to be_ham
+                                   feedback_check: { comment.id.to_s => "on",
+                                                     owned_comment.id => "on" } }
+          aggregate_failures do
+            expect(comment.reload).to be_presumed_ham
+            expect(owned_comment.reload).to be_ham
+          end
         end
 
-        it "confirms ham comments as ham" do
+        it "confirms ham comments on own article as ham" do
           comment = create(:comment, state: :ham)
+          owned_comment = create(:comment, state: :ham, article: article)
           post :bulkops, params: { bulkop_top: "Confirm Classification of Checked Items",
-                                   feedback_check: { comment.id.to_s => "on" } }
-          expect(comment.reload).to be_ham
+                                   feedback_check: { comment.id.to_s => "on",
+                                                     owned_comment.id => "on" } }
+          aggregate_failures do
+            expect(comment.reload).to be_ham
+            expect(owned_comment.reload).to be_ham
+          end
         end
       end
     end

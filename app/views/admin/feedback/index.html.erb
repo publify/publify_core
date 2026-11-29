@@ -39,6 +39,9 @@
         <th><%= t(".author") %></th>
         <th><%= t(".created_at") %></th>
         <th><%= t(".status") %></th>
+        <% unless @article %>
+          <th><%= t(".article") %></th>
+        <% end %>
         <th><%= t(".content") %></th>
         <th><%= t(".actions") %></th>
       </tr>
@@ -53,7 +56,7 @@
     <% end %>
 
     <% @feedback.each do |comment| %>
-      <%= render 'feedback', comment: comment %>
+      <%= render 'feedback', comment: comment, article: @article %>
     <% end %>
     <%= display_pagination(@feedback, 7) %>
   </table>

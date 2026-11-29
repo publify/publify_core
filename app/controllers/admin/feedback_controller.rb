@@ -81,7 +81,11 @@ class Admin::FeedbackController < Admin::BaseController
     return unless request.xhr?
 
     @feedback = Feedback.find(params[:id])
-    return unless @feedback.article.access_by? current_user
+    article = @feedback.article
+    return unless article.access_by? current_user
+
+    context = params[:context]
+    @article = article if context == "article"
 
     new_state = @feedback.change_state!
 
@@ -96,7 +100,7 @@ class Admin::FeedbackController < Admin::BaseController
 
   def bulkops
     ids = (params[:feedback_check] || {}).keys.map(&:to_i)
-    items = Feedback.find(ids)
+    items = Feedback.find(ids).filter { _1.article.access_by? current_user }
     @unexpired = true
 
     bulkop = if (params[:bulkop_top] || {}).empty?
@@ -107,10 +111,8 @@ class Admin::FeedbackController < Admin::BaseController
 
     case bulkop
     when "Delete Checked Items"
-      count = 0
-      ids.each do |id|
-        count += Feedback.delete(id)
-      end
+      count = items.count
+      items.each(&:destroy)
       flash[:success] = I18n.t("admin.feedback.bulkops.success_deleted", count: count)
     when "Mark Checked Items as Ham"
       update_feedback(items, :mark_as_ham!)
