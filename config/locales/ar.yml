@@ -112,73 +112,73 @@ ar:
         write_a_post: كتبت منشور
       welcome:
         approved_count:
-          few: قليل
-          many: كثير
+          few: "%{count} موافقين"
+          many: "%{count} موافق"
           one: موافق
           other: "%{count} موافقين"
-          two: اثنين
+          two: موافقان
           zero: لا توجد موافقة
         articles_and_comments_count_since: "%{articles_count} مقالات و %{comments_count}
           تعليقات تم نشرها من أخر تسجيل دخول لك"
         articles_count:
-          few: قليل
-          many: كثير
+          few: "%{count} مقالات"
+          many: "%{count} مقال"
           one: مقال
           other: "%{count} مقالات"
-          two: اثنين
+          two: مقالان
           zero: لا توجد مقالات
         comments_count:
-          few: قليل
-          many: كثير
+          few: "%{count} تعليقات"
+          many: "%{count} تعليق"
           one: تعليق
           other: "%{count} تعليقات"
-          two: اثنين
+          two: تعليقان
           zero: لا توجد تعليقات
         content: محتوى
         drafts_count:
-          few: قليل
-          many: كثير
+          few: "%{count} مسودات"
+          many: "%{count} مسودة"
           one: مسودة
           other: "%{count} مسودات"
-          two: اثنين
+          two: مسودتان
           zero: لا توجد مسودات
         feedback: ردود الفعل
         notes_count:
-          few: قليل
-          many: كثير
+          few: "%{count} ملاحظات"
+          many: "%{count} ملاحظة"
           one: ملاحظة
           other: "%{count} ملاحظات"
-          two: اثنين
+          two: ملاحظتان
           zero: لا توجد ملاحظات
         pages_count:
-          few: قليل
-          many: كثير
+          few: "%{count} صفحات"
+          many: "%{count} صفحة"
           one: صفحة
           other: "%{count} صفحات"
-          two: اثنين
+          two: صفحتان
           zero: لا توجد صفحات
         running_publify: أنت تعمل على Publify %{version}
         spam_count:
-          few: بعض الرسائل الغير مرغوب فيها
-          many: أكثر من رسالة غير مرغوب فيها
+          few: "%{count} رسائل غير مرغوبة"
+          many: "%{count} رسالة غير مرغوبة"
           one: 1 رسالة غير مرغوبة
           other: "%{count} رسائل غير مرغوبة"
-          two: رسالتين غير مرغوب فيهم
+          two: رسالتان غير مرغوبتين
           zero: لا توجد رسائل غير مرغوبة
         today: اليوم
         unconfirmed_count:
-          few: قليل
-          many: كثير
+          few: "%{count} غير مؤكدين"
+          many: "%{count} غير مؤكد"
           one: 1 غير مؤكد
           other: "%{count} غير مؤكد"
-          two: اثنين
+          two: غير مؤكدين
           zero: لا توجد غير مؤكد
         your_articles_count:
-          few: قليل
-          many: كثير
+          few: "%{count} مقالات تم كتابتها بواسطتك"
+          many: "%{count} مقال تم كتابته بواسطتك"
           one: تم كتابة مقال واحد
           other: "%{count} مقال تم كتابتهم بواسطتك"
-          two: اثنين
+          two: تم كتابة مقالين بواسطتك
           zero: لم يتم كتابة أي مقال لك
     feedback:
       article:
@@ -202,15 +202,15 @@ ar:
         success_deleted: العناصر %{count} المحذوفة
         success_deleted_spam: تم حذف كل البريد المزعج
         success_mark_as_ham:
-          few: تم وضع علامة على بعض العناصر بأنهم هامين
-          many: تم وضع علامة على أكثر من عنصر بأنهم هامين
+          few: تم وضع علامة على %{count} عناصر بأنها هامة
+          many: تم وضع علامة على %{count} عنصر بأنه هام
           one: تم وضع علامة على عنصر واحد بأنه هام
           other: تم وضع علامة %{count} عناصر بأنها هامه
           two: تم وضع علامة على عنصرين بأنهما هامين
           zero: لم يتم تحديد عنصر لوضع علامة هام
         success_mark_as_spam:
-          few: تم وضع علامة على بعض العناصر بأنهم رسائل غير مرغوبة
-          many: تم وضع علامة على أكثر من عنصر بأنهم رسائل غير مرغوبة
+          few: تم وضع علامة على %{count} عناصر كرسائل غير مرغوبة
+          many: تم وضع علامة على %{count} عنصر كرسالة غير مرغوبة
           one: تم وضع علامة على عنصر واحد على أنها رسالة غير مرغوبة
           other: تم وضع علامة علي %{count} عنصر على أنها رسائل غير مرغوبة
           two: تم وضع علامة على عنصرين بأنهما رسالتين غير مرغوبة
@@ -268,8 +268,8 @@ ar:
         information: معلومات
         may_take_a_moment: قد يستغرق بعض الوقت
         migration_pending:
-          few: بعض الترحيلات معلقة
-          many: هناك أكثر من ترحيل معلق
+          few: هناك %{count} ترحيلات معلقة
+          many: هناك %{count} ترحيل معلق
           one: هناك ترحيل واحد معلق.
           other: هناك %{count} ترحيلات معلقة.
           two: هناك ترحيلين معلقان
@@ -714,16 +714,16 @@ ar:
       continue_reading: استكمال القراءة
     article_links:
       comments:
-        few: بعض التعليقات
-        many: أكثر من تعليق
+        few: "%{count} تعليقات"
+        many: "%{count} تعليق"
         one: تعليق
         other: "%{count} تعليقات"
         two: تعليقان
         zero: لا توجد تعليقات
       tags: Tags
       trackbacks:
-        few: بعض المتتبعين
-        many: أكثر من متتبع
+        few: "%{count} متتبعين"
+        many: "%{count} متتبع"
         one: 1 متتبع
         other: "%{count} متتبعين"
         two: متتبعان
