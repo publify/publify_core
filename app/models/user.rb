@@ -120,12 +120,16 @@ class User < ApplicationRecord
     twitter_oauth_token.present? && twitter_oauth_token_secret.present?
   end
 
+  def self.password_tester
+    @password_tester ||= Zxcvbn::Tester.new
+  end
+
   private
 
   def strong_password
     return if password.blank?
 
-    test = Zxcvbn.test(password)
+    test = self.class.password_tester.test(password)
     errors.add :password, :weak_password if test.score < MIN_PASSWORD_SCORE
   end
 
