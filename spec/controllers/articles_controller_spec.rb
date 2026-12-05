@@ -26,11 +26,29 @@ RSpec.describe ArticlesController, type: :controller do
         get :index
       end
 
-      it { expect(response).to render_template(:index) }
-      it { expect(assigns[:articles]).not_to be_empty }
+      it "renders the index" do
+        expect(response).to render_template(:index)
+      end
+
+      it "includes notes and articles" do
+        expect(assigns[:articles]).to contain_exactly(article, note)
+      end
 
       it "has no meta keywords for a blog without keywords" do
         expect(assigns(:keywords)).to eq("")
+      end
+    end
+
+    context "with note published in the future" do
+      let!(:article) { create(:article) }
+      let!(:note) { create(:note, published_at: 1.hour.from_now) }
+
+      before do
+        get :index
+      end
+
+      it "does not show the future note" do
+        expect(assigns[:articles]).to contain_exactly(article)
       end
     end
 
