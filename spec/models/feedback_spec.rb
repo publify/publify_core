@@ -216,4 +216,54 @@ RSpec.describe Feedback, type: :model do
       expect(feedback).to validate_length_of(:text_filter_name).is_at_most(255)
     end
   end
+
+  describe "#correct_url" do
+    it "provides a missing schema" do
+      feedback = described_class.new(url: "foobar.com")
+      feedback.correct_url
+      expect(feedback.url).to eq "http://foobar.com"
+    end
+
+    it "keeps an existing https schema" do
+      feedback = described_class.new(url: "https://foobar.com")
+      feedback.correct_url
+      expect(feedback.url).to eq "https://foobar.com"
+    end
+
+    it "keeps an existing http schema" do
+      feedback = described_class.new(url: "http://foobar.com")
+      feedback.correct_url
+      expect(feedback.url).to eq "http://foobar.com"
+    end
+
+    it "provides a missing schema for an absolute URL" do
+      feedback = described_class.new(url: "//foobar.com")
+      feedback.correct_url
+      expect(feedback.url).to eq "http://foobar.com"
+    end
+
+    it "sanitizes a javascript: schema" do
+      feedback = described_class.new(url: "javascript:alert('boo')")
+      feedback.correct_url
+      expect(feedback.url).to be_nil
+    end
+
+    it "sanitizes a javascript: schema when newlines are present" do
+      feedback = described_class.new(url: "javascript:alert('boo') //\nhttps://innocent.com/")
+      feedback.correct_url
+      expect(feedback.url).to be_nil
+    end
+
+    it "sanitizes safe schema with appended javascript: schema" do
+      feedback = described_class.new(url: "https://innocent.com/\njavascript:alert(1)")
+      feedback.correct_url
+      expect(feedback.url).to be_nil
+    end
+
+    it "sanitizes url with newlines" do
+      feedback = described_class.new(url: "https://innocent.com/\nhttps://foobar.com")
+      feedback.correct_url
+      expect(feedback.url).to be_nil
+    end
+  end
 end
