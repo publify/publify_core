@@ -7,7 +7,9 @@ RSpec.describe NotificationMailer, type: :mailer do
   let(:user) { create(:user, email: "reader@example.com") }
 
   describe "#article" do
-    let(:article) { create(:article, blog: blog, title: "My Great Post") }
+    let(:article) do
+      create(:article, blog: blog, title: "My Great Post", body: "It's great")
+    end
     let(:mail) { described_class.article(article, user) }
 
     it "sends to the user's email address" do
@@ -32,6 +34,33 @@ RSpec.describe NotificationMailer, type: :mailer do
 
     it "includes the blog name in the body" do
       expect(mail.body.encoded).to include(blog.blog_name)
+    end
+
+    it "includes the article body in the body" do
+      expect(mail.body.encoded).to include(article.body)
+    end
+
+    context "with a password-protected article" do
+      let(:article) do
+        create(:article, blog: blog, title: "My Hidden Post", password: "shhhh",
+                         body: "Secretish")
+      end
+
+      it "includes the blog name and article title in the subject" do
+        expect(mail.subject).to eq "[#{blog.blog_name}] New article: #{article.title}"
+      end
+
+      it "includes the article title in the body" do
+        expect(mail.body.encoded).to include(article.title)
+      end
+
+      it "includes the blog name in the body" do
+        expect(mail.body.encoded).to include(blog.blog_name)
+      end
+
+      it "does not include the article body in the body" do
+        expect(mail.body.encoded).not_to include(article.body)
+      end
     end
   end
 
