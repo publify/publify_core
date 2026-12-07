@@ -24,7 +24,7 @@ Gem::Specification.new do |s|
   s.add_dependency "bootstrap", "~> 5.3"
   s.add_dependency "cancancan", "~> 3.0"
   s.add_dependency "carrierwave", "~> 3.0"
-  s.add_dependency "commonmarker", "~> 2.3"
+  s.add_dependency "commonmarker", ">= 2.3", "< 4.0"
   s.add_dependency "devise", "~> 5.0", ">= 5.0.4"
   s.add_dependency "devise-i18n", "~> 1.16"
   s.add_dependency "fog-aws", "~> 3.2"
