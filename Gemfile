@@ -24,7 +24,7 @@ group :development, :test do
   gem "simplecov", "~> 1.1"
   gem "sqlite3", "~> 2.9"
   gem "timecop", "~> 0.9.1"
-  gem "webmock", "~> 3.3"
+  gem "webmock", "~> 4.1"
 end
 # Dependencies are specified in publify_core.gemspec.
 gemspec
