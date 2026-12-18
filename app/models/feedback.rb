@@ -100,7 +100,20 @@ class Feedback < ApplicationRecord
   def correct_url
     return if url.blank?
 
-    self.url = "http://#{url}" unless %r{^https?://}.match?(url)
+    uri = URI.parse(url)
+
+    self.url = case uri.scheme
+               when "http", "https"
+                 uri
+               when nil
+                 if uri.hostname
+                   URI.parse("http:#{url}")
+                 else
+                   URI.parse("http://#{url}")
+                 end
+               end
+  rescue URI::InvalidURIError
+    self.url = nil
   end
 
   def feedback_allowed
