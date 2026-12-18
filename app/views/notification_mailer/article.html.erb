@@ -1,7 +1,9 @@
 <p>A new article has been posted on <%= h @this_blog.blog_name %>:</p>
 
 <%= render 'mail_header' do %>
-  <h2><%= h @article.title %></h2>
-  <%= html @article, :body %>
+  <h2><%= link_to_permalink @article, @article.title %></h2>
+  <% if @article.password.blank? %>
+    <%= render 'articles/article_excerpt', article: @article %>
+  <% end %>
 <% end %>
 <%= render 'mail_footer' %>
