@@ -10,12 +10,7 @@ class Admin::NotesController < Admin::BaseController
     @note = new_note
   end
 
-  def show
-    unless @note.access_by?(current_user)
-      flash[:error] = I18n.t("admin.base.not_allowed")
-      redirect_to admin_notes_url
-    end
-  end
+  def show; end
 
   def edit; end
 
@@ -69,10 +64,15 @@ class Admin::NotesController < Admin::BaseController
 
   def find_note
     @note = Note.find(params[:id])
+    unless @note.access_by?(current_user)
+      flash[:error] = I18n.t("admin.base.not_allowed")
+      redirect_to admin_notes_url
+    end
   end
 
   def new_note
     this_blog.notes.build(author: current_user,
+                          user: current_user,
                           text_filter_name: default_text_filter)
   end
 
