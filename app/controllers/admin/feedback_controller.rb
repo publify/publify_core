@@ -4,7 +4,12 @@ class Admin::FeedbackController < Admin::BaseController
   ONLY_DOMAIN = %w(unapproved presumed_ham presumed_spam ham spam).freeze
 
   def index
-    scoped_feedback = this_blog.feedback
+    if (article_id = params[:article_id].presence)
+      @article = this_blog.articles.find(article_id)
+      scoped_feedback = @article.feedback
+    else
+      scoped_feedback = this_blog.feedback
+    end
 
     if params[:only].present?
       @only_param = ONLY_DOMAIN.dup.delete(params[:only])
@@ -37,7 +42,7 @@ class Admin::FeedbackController < Admin::BaseController
       @comment.save!
       flash[:success] = I18n.t("admin.feedback.create.success")
     end
-    redirect_to action: "article", id: @article.id
+    redirect_to action: "index", article_id: @article.id
   end
 
   def update
@@ -49,7 +54,7 @@ class Admin::FeedbackController < Admin::BaseController
     comment.attributes = comment_params
     if request.post? && comment.save
       flash[:success] = I18n.t("admin.feedback.update.success")
-      redirect_to action: "article", id: comment.article.id
+      redirect_to action: "index", article_id: comment.article.id
     else
       redirect_to action: "edit", id: comment.id
     end
@@ -69,20 +74,19 @@ class Admin::FeedbackController < Admin::BaseController
     rescue ActiveRecord::RecordNotFound
       flash[:error] = I18n.t("admin.feedback.destroy.error")
     end
-    redirect_to action: "article", id: @record.article.id
-  end
-
-  def article
-    @article = this_blog.articles.find(params[:id])
-    @feedback = @article.comments
-    @feedback = @feedback.ham if params[:ham] && params[:spam].blank?
-    @feedback = @feedback.spam if params[:spam] && params[:ham].blank?
+    redirect_to admin_article_feedback_index_path(@record.article_id)
   end
 
   def change_state
     return unless request.xhr?
 
     @feedback = Feedback.find(params[:id])
+    article = @feedback.article
+    return unless article.access_by? current_user
+
+    context = params[:context]
+    @article = article if context == "article"
+
     new_state = @feedback.change_state!
 
     respond_to do |format|
@@ -96,7 +100,7 @@ class Admin::FeedbackController < Admin::BaseController
 
   def bulkops
     ids = (params[:feedback_check] || {}).keys.map(&:to_i)
-    items = Feedback.find(ids)
+    items = Feedback.find(ids).filter { _1.article.access_by? current_user }
     @unexpired = true
 
     bulkop = if (params[:bulkop_top] || {}).empty?
@@ -107,10 +111,8 @@ class Admin::FeedbackController < Admin::BaseController
 
     case bulkop
     when "Delete Checked Items"
-      count = 0
-      ids.each do |id|
-        count += Feedback.delete(id)
-      end
+      count = items.count
+      items.each(&:destroy)
       flash[:success] = I18n.t("admin.feedback.bulkops.success_deleted", count: count)
     when "Mark Checked Items as Ham"
       update_feedback(items, :mark_as_ham!)
@@ -125,7 +127,7 @@ class Admin::FeedbackController < Admin::BaseController
       flash[:success] = I18n.t("admin.feedback.bulkops.success_classification",
                                count: ids.size)
     when "Delete all spam"
-      if request.post?
+      if current_user.admin?
         Feedback.where(state: "spam").delete_all
         flash[:success] = I18n.t("admin.feedback.bulkops.success_deleted_spam")
       end
@@ -134,11 +136,11 @@ class Admin::FeedbackController < Admin::BaseController
     end
 
     if params[:article_id]
-      redirect_to action: "article", id: params[:article_id], confirmed: params[:confirmed],
-                  published: params[:published]
+      redirect_to admin_article_feedback_index_path(params[:article_id],
+                                                    only: params[:only],
+                                                    page: params[:page])
     else
-      redirect_to action: "index", page: params[:page], search: params[:search],
-                  confirmed: params[:confirmed], published: params[:published]
+      redirect_to admin_feedback_index_path(only: params[:only], page: params[:page])
     end
   end
 

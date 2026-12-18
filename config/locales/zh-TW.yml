@@ -151,21 +151,6 @@ zh-TW:
           other: "%{count} articles writen by you"
           zero: no article writen by you
     feedback:
-      article:
-        action_or_other_html: "%{first_action} 或 %{second_action}"
-        actions: Actions
-        add_a_comment: Add a comment
-        author: 作者
-        cancel: 取消
-        comments_for_html: 做出評論 %{title}
-        content: Content
-        created_at: Created at
-        email: Email
-        no_feedback: There is no feedback yet. Why don't you create some?
-        save: 存檔
-        status: 身分
-        url: Url
-        your_comment: Your comment
       bulkops:
         error: Not implemented
         success_classification: Confirmed classification of %{count} item(s)
@@ -200,19 +185,28 @@ zh-TW:
         url: Url
         your_comment: Your comment
       index:
+        action_or_other_html: "%{first_action} 或 %{second_action}"
         actions: Actions
+        add_a_comment: Add a comment
         all: All
+        article: 文章
         author: 作者
+        cancel: 取消
+        comments_for_html: 做出評論 %{title}
         content: Content
         created_at: Created at
+        email: Email
         feedback: 回應
         ham: Ham
         no_feedback: There is no feedback yet. Why don't you create some?
         presumed_ham: Presumed ham
         presumed_spam: Presumed spam
+        save: 存檔
         spam: Spam
         status: 身分
         unapproved_comments: Unapproved comments
+        url: Url
+        your_comment: Your comment
       state:
         ham: Ham
         just_marked_as_ham: Just Marked As Ham

@@ -77,6 +77,8 @@ Rails.application.routes.draw do
         post "autosave"
         put "autosave"
       end
+
+      resources :feedback, only: [:index]
     end
 
     resources :feedback, only: [:index, :edit, :create, :update, :destroy], format: false do
@@ -84,7 +86,6 @@ Rails.application.routes.draw do
         post "bulkops"
       end
       member do
-        get "article"
         post "change_state"
       end
     end

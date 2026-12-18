@@ -156,22 +156,6 @@ fr:
           other: Vous avez écrit %{count} articles
           zero: Vous n'avez écrit aucun article
     feedback:
-      article:
-        action_or_other_html: "%{first_action} ou %{second_action}"
-        actions: Actions
-        add_a_comment: Ajouter un commentaire
-        author: Auteur
-        cancel: Annuler
-        comments_for_html: Commentaire sur %{title}
-        content: Contenu
-        created_at: Created at
-        email: Email
-        no_feedback: 'Il n''y a pas encore de commentaires, pourquoi ne pas en créer
-          un ? '
-        save: Sauver
-        status: État
-        url: Site
-        your_comment: Votre commentaire
       bulkops:
         error: Non implémenté
         success_classification: Classification de %{count} élément(s) confirmée
@@ -206,20 +190,29 @@ fr:
         url: Url
         your_comment: Your comment
       index:
+        action_or_other_html: "%{first_action} ou %{second_action}"
         actions: Actions
+        add_a_comment: Ajouter un commentaire
         all: Tous
+        article: article
         author: Auteur
+        cancel: Annuler
+        comments_for_html: Commentaire sur %{title}
         content: Contenu
         created_at: Created at
+        email: Email
         feedback: Commentaires
         ham: Valide
         no_feedback: 'Il n''y a pas encore de commentaires, pourquoi ne pas en créer
           un ? '
         presumed_ham: Probablement valide
         presumed_spam: Probablement du spam
+        save: Sauver
         spam: Spam
         status: État
         unapproved_comments: Commentaires non validés
+        url: Site
+        your_comment: Votre commentaire
       state:
         ham: Valide
         just_marked_as_ham: Marqué comme valide

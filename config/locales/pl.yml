@@ -172,21 +172,6 @@ pl:
           other: "%{count} artykuły napisane przez ciebie"
           zero: brak artykułów napisanych przez ciebie
     feedback:
-      article:
-        action_or_other_html: "%{first_action} lub %{second_action}"
-        actions: Actions
-        add_a_comment: Dodaj komentarz
-        author: Autor
-        cancel: Anuluj
-        comments_for_html: Komentarze do %{title}
-        content: Treść
-        created_at: Created at
-        email: Email
-        no_feedback: Brak komentarzy.
-        save: Zapisz
-        status: Stan
-        url: Url
-        your_comment: Twój komentarz
       bulkops:
         error: Niezaimplementowane
         success_classification: Confirmed classification of %{count} item(s)
@@ -225,19 +210,28 @@ pl:
         url: Url
         your_comment: Twój komentarz
       index:
+        action_or_other_html: "%{first_action} lub %{second_action}"
         actions: Actions
+        add_a_comment: Dodaj komentarz
         all: Wszystko
+        article: Artykuł
         author: Autor
+        cancel: Anuluj
+        comments_for_html: Komentarze do %{title}
         content: Treść
         created_at: Created at
+        email: Email
         feedback: Komentarze
         ham: Dopuszczone do publikacji
         no_feedback: Brak komentarzy.
         presumed_ham: Prawdopodobny nie-spam
         presumed_spam: Prawdopodobny spam
+        save: Zapisz
         spam: Spam
         status: Stan
         unapproved_comments: Niezaakceptowane komentarze
+        url: Url
+        your_comment: Twój komentarz
       state:
         ham: Dopuszczony do publikacji
         just_marked_as_ham: Oznaczono jako dopuszczony do publikacji

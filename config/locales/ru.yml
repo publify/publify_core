@@ -172,21 +172,6 @@ ru:
           other: 'постов написанных вами: %{count}'
           zero: нет постов написанных вами
     feedback:
-      article:
-        action_or_other_html: "%{first_action} или %{second_action}"
-        actions: Actions
-        add_a_comment: Добавить комментарий
-        author: Автор
-        cancel: Отменить
-        comments_for_html: Комментарии к %{title}
-        content: Content
-        created_at: Created at
-        email: Email
-        no_feedback: Ничего нет. Почему бы не начать и не добавить?
-        save: Сохранить
-        status: Статус
-        url: Url
-        your_comment: Ваш комментарий
       bulkops:
         error: Not implemented
         success_classification: Confirmed classification of %{count} item(s)
@@ -225,19 +210,28 @@ ru:
         url: Url
         your_comment: Ваш комментарий
       index:
+        action_or_other_html: "%{first_action} или %{second_action}"
         actions: Actions
+        add_a_comment: Добавить комментарий
         all: Все
+        article: Пост
         author: Автор
+        cancel: Отменить
+        comments_for_html: Комментарии к %{title}
         content: Content
         created_at: Created at
+        email: Email
         feedback: Комментарии
         ham: Хорошие
         no_feedback: Ничего нет. Почему бы не начать и не добавить?
         presumed_ham: Предположительно хорошие
         presumed_spam: Предположительно спам
+        save: Сохранить
         spam: Спам
         status: Статус
         unapproved_comments: Unapproved comments
+        url: Url
+        your_comment: Ваш комментарий
       state:
         ham: Ham
         just_marked_as_ham: Just Marked As Ham

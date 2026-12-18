@@ -25,7 +25,7 @@
     </td>
     <td>
       <% if article.allow_comments? %>
-        <%= link_to("#{article.comments.ham.size} #{t(".feedback")}".html_safe, controller: '/admin/feedback', id: article.id, action: 'article') %>
+        <%= link_to("#{article.comments.ham.size} #{t(".feedback")}".html_safe, admin_article_feedback_index_path(article.id)) %>
       <% else %>
         -
       <% end %>
