@@ -1,5 +1,31 @@
 # Changelog
 
+## 11.0.3 / 2026-12-18
+
+This release fixes the following security issues:
+
+* Only allow publishers to edit their own Notes ([#285] by [mvz])
+* Do not show notes with future publication date in the 'articles' index ([#286] by [mvz])
+* Hide password-protected articles in notification mail ([#287] by [mvz])
+* Only allow publishers to change feedback state for their own articles ([#288] by [mvz])
+* Harden comment URL sanitization ([#289] by [mvz])
+
+Additionally, it containes the following fixes:
+
+* Apply text filter when sending Note to Twitter ([#277] by [mvz])
+* Avoid loading Zxcvbn data anew for each password strength check ([#281] by [mvz])
+* Use consistent implementation of access check on feedback ([#276] by [mvz])
+* Fix comment notification mailer ([#282] by [mvz])
+
+[#276]: https://github.com/publify/publify_core/pull/276
+[#277]: https://github.com/publify/publify_core/pull/277
+[#281]: https://github.com/publify/publify_core/pull/281
+[#282]: https://github.com/publify/publify_core/pull/282
+[#285]: https://github.com/publify/publify_core/pull/285
+[#286]: https://github.com/publify/publify_core/pull/286
+[#287]: https://github.com/publify/publify_core/pull/287
+[#288]: https://github.com/publify/publify_core/pull/288
+
 ## 11.0.2 / 2026-10-31
 
 This release fixes a security issue in the article password checker which could
