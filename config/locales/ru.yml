@@ -214,6 +214,7 @@ ru:
         actions: Actions
         add_a_comment: Добавить комментарий
         all: Все
+        article: Пост
         author: Автор
         cancel: Отменить
         comments_for_html: Комментарии к %{title}

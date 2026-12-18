@@ -226,6 +226,7 @@ ar:
         actions: أجراءات
         add_a_comment: إضافة تعليق
         all: الكل
+        article: مقال
         author: كاتب
         cancel: إلغاء
         comments_for_html: التعليقات %{title}

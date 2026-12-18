@@ -214,6 +214,7 @@ pl:
         actions: Actions
         add_a_comment: Dodaj komentarz
         all: Wszystko
+        article: Artykuł
         author: Autor
         cancel: Anuluj
         comments_for_html: Komentarze do %{title}

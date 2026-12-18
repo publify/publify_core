@@ -192,6 +192,7 @@ nb:
         actions: Actions
         add_a_comment: Legg til kommentar
         all: Alle
+        article: Artikkel
         author: Forfatter
         cancel: Avbryt
         comments_for_html: Kommentarer for %{title}

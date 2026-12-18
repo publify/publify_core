@@ -203,6 +203,7 @@ lt:
         actions: Actions
         add_a_comment: Add a comment
         all: All
+        article: Straipsnis
         author: Autorius
         cancel: Baigti
         comments_for_html: Komentarai %{title}

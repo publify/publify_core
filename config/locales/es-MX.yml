@@ -192,6 +192,7 @@ es-MX:
         actions: Actions
         add_a_comment: Add a comment
         all: All
+        article: Artículo
         author: Autor
         cancel: Cancelar
         comments_for_html: Comentarios para %{title}

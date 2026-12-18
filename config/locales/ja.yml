@@ -191,6 +191,7 @@ ja:
         actions: Actions
         add_a_comment: Add a comment
         all: All
+        article: 記事
         author: 投稿者
         cancel: キャンセル
         comments_for_html: "〜へコメント%{title}"

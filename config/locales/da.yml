@@ -192,6 +192,7 @@ da:
         actions: Actions
         add_a_comment: Add a comment
         all: All
+        article: Artikel
         author: Forfatter
         cancel: Anuller
         comments_for_html: Kommentarer for %{title}

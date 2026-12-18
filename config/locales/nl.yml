@@ -192,6 +192,7 @@ nl:
         actions: Actions
         add_a_comment: Voeg een commentaar toe
         all: All
+        article: Artikel
         author: Auteur
         cancel: Terug
         comments_for_html: Commentaren voor %{title}

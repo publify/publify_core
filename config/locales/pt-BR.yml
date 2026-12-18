@@ -192,6 +192,7 @@ pt-BR:
         actions: Actions
         add_a_comment: Adicionar um comentário
         all: Todos
+        article: Artigo
         author: Autor
         cancel: Cancelar
         comments_for_html: Comentários para %{title}

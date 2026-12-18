@@ -203,6 +203,7 @@ ro:
         actions: Actions
         add_a_comment: Add a comment
         all: All
+        article: Articol
         author: Autor
         cancel: Anulare
         comments_for_html: Comentariile la %{title}

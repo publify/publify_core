@@ -189,6 +189,7 @@ zh-TW:
         actions: Actions
         add_a_comment: Add a comment
         all: All
+        article: 文章
         author: 作者
         cancel: 取消
         comments_for_html: 做出評論 %{title}

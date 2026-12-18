@@ -194,6 +194,7 @@ fr:
         actions: Actions
         add_a_comment: Ajouter un commentaire
         all: Tous
+        article: article
         author: Auteur
         cancel: Annuler
         comments_for_html: Commentaire sur %{title}

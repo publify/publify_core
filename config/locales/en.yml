@@ -192,6 +192,7 @@ en:
         actions: Actions
         add_a_comment: Add a comment
         all: All
+        article: Article
         author: Author
         cancel: Cancel
         comments_for_html: Comments for %{title}
