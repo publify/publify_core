@@ -23,9 +23,6 @@ class Note < Content
   before_create :create_guid
   after_create :set_permalink, :shorten_url
 
-  scope :published, lambda {
-    where(state: "published").where(published_at: ..Time.zone.now).order(default_order)
-  }
   default_scope { order(published_at: :desc) }
 
   TWITTER_FTP_URL_LENGTH = 19
