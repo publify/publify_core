@@ -1,9 +1,10 @@
 # frozen_string_literal: true
 
 require "rails_helper"
-require "timecop"
 
 RSpec.describe Trigger, type: :model do
+  include ActiveSupport::Testing::TimeHelpers
+
   describe ".post_action" do
     before do
       create(:blog)
@@ -20,7 +21,7 @@ RSpec.describe Trigger, type: :model do
       @page.reload
       expect(@page).not_to be_published
 
-      Timecop.freeze(4.seconds.from_now) do
+      travel_to(4.seconds.from_now) do
         described_class.fire
       end
 
