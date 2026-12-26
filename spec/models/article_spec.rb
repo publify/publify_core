@@ -1,9 +1,10 @@
 # frozen_string_literal: true
 
 require "rails_helper"
-require "timecop"
 
 RSpec.describe Article, type: :model do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:blog) { create(:blog) }
 
   it "test_content_fields" do
@@ -261,7 +262,7 @@ RSpec.describe Article, type: :model do
     expect(Trigger.count).to eq 1
     expect(Trigger.where(pending_item_id: art.id).first).not_to be_nil
     expect(art).not_to be_published
-    Timecop.freeze(4.seconds.from_now) do
+    travel_to(4.seconds.from_now) do
       Trigger.fire
     end
     art.reload
