@@ -11,7 +11,21 @@ class ResourceUploader < CarrierWave::Uploader::Base
   process :strip, if: :image?
 
   def content_type_allowlist
-    [%r{image/}, %r{audio/}, %r{video/}, "text/plain"]
+    [
+      "image/jpeg",
+      "image/gif",
+      "image/png",
+      %r{audio/},
+      %r{video/},
+      "text/plain"
+    ]
+  end
+
+  def extension_allowlist
+    %w(jpg jpeg gif png
+       mp3 ogg
+       mp4 mov
+       txt)
   end
 
   def store_dir
